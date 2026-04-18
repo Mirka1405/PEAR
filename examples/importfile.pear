@@ -1,0 +1,4 @@
+# This imports the fib.pear file.
+!fib.pear
+# :fib.fib! calls the imported function.
+main:13:fib.fib!P

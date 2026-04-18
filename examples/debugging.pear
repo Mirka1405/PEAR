@@ -1,0 +1,12 @@
+ 
+!test_library.py
+\variable1 'hiya\ni love you'
+empty:
+    
+# THIS IS A FILE FOR TESTING BUGS WITH WHITESPACES, VARIABLES ETC. also imports a python file as a proof of concept
+main:[1,2]      
+
+
+  i#!.(*)ro\variable1 :test_library.test!
+
+empty:

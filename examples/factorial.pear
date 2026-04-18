@@ -1,0 +1,4 @@
+# defines a factorial function.
+fact:1S(1+*)F
+# main entrypoint.
+main:i#!(1+:fact!o)F

@@ -1,0 +1,47 @@
+main: - function declaration ^
+:main - function reference ^
+! - call function; as header: include file ^
+:: - function type ^
+# - number type ^
+#! - convert to number ^
+$ - string type ^
+$! - convert to string ^
+l - list type ^
+l! - convert to list ^
+f - for: ^
+  number: repeat times
+  list: for each
+  function: while function is truthy
+F - for; push the argument on the stack: ^
+  number: range
+  list: list element
+  function: the return value of the function
+? - run function once if condition is truthy ^
+I - if-else; run first if true, run second if false ^
+[..., ...] - list ^
+{} - dict ^
+"", '' - string ^
+() - inline function ^
+\var - variable reference ^
+|var - set variable ^
+<=> - compare ^
+&|~ - and, or, xor ^
+^*+-%/ - math ^
+r - reduce ^
+o - output ^
+. - append ^
+U - join ^
+g - get element by index from a list ^
+D - duplicate ^
+s - save to secondary stack ^
+a - append back to main stack ^
+c - copy from secondary stack ^
+; - pop top of stack ^
+P - debug print both stacks ^
+S - swap top two values ^
+n - encapsulate into a list ^
+L - length ^
+` - negate ^
+R - round
+e - execute python
+E - execute python and push result on stack

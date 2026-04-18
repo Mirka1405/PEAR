@@ -1,0 +1,4 @@
+# Prints out fibonacci numbers.
+\n 100
+fib:2-[1,1]S(DD1`gs2`ga+.)f
+main:\n :fib!o

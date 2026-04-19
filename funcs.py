@@ -17,22 +17,26 @@ class Function:
     variables = variables or {}
     secondary = secondary or []
     while i<len(m):
-      if m[i] in "0123456789":
+      if m[i] in "0123456789.":
         bs=10
         if m[i]=="0" and i+1<len(m):
           match m[i+1]:
             case "x":bs=16
             case "o":bs=8
             case "b":bs=2
+            case ".":i-=1
             case _:
               stack.append(0)
               i+=1
               continue
           i+=2
         l=""
-        while i<len(m) and m[i] in "0123456789":
+        while i<len(m) and m[i] in "0123456789.":
           l+=m[i]
           i+=1
+        if "." in l:
+          stack.append(float(l))
+          continue
         stack.append(int(l,bs))
         continue
       if m[i]=="[":
@@ -125,7 +129,7 @@ class Function:
       try:
         process_funcs(m[i],stack,secondary,variables,funcs)
       except Exception as e:
-        e.add_note(f"(Occured in function '{self.name}' while parsing instruction '{m[i]}'. Stack contents: {stack}\nCode: {self.code})")
+        e.add_note(f"(Occured in function '{self.name}' while parsing instruction '{m[i]}'. Stack contents: {stack}/{secondary}\nVariables: {variables}\nCode: {self.code})")
         raise e
       i+=1
     # if secondary: print(f"Warning: in function {self.name}: secondary stack still contains {len(secondary)} elements")

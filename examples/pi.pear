@@ -1,7 +1,7 @@
 # Here we calculate pi.
 # The precision is 14 digits per level, so 2 already gives more than we can display.
 \precision 2
-\c 10005 1 2/^ 4270934400/
+\c 10005 0.5^ 4270934400/
 fact:1S(1+*)F
 f:s1`c^6c*:fact!545140134c*13591409+**3c*:fact!c:fact!3^640320c3*^**/
 main:1 0\precision (:f!+)F\c */o

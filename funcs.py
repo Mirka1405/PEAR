@@ -225,11 +225,11 @@ def process_funcs(f,stack:list,secondary:list,variables:dict,funcs:dict):
     case "L":stack[-1]=len(stack[-1])
     case ";":stack.pop()
     case "U":stack[-2].extend(stack.pop())
-    # case "R":stack[-1]=round_arr(stack[-1])
+    case "R":stack[-1]=round_arr(stack[-1])
 
-# def round_arr(r):
-#   if isinstance(r,int): return r
-#   if isinstance(r,float): return round(r)
-#   if isinstance(r,(list,Array)): return Array([round_arr(v) for v in r])
-#   if isinstance(r,dict): return {k:round_arr(v) for k,v in r.items()}
-#   raise NotImplementedError(f"No rounding function for value {r} of type {type(r)}")
+def round_arr(r):
+  if isinstance(r,int): return r
+  if isinstance(r,float): return round(r)
+  if isinstance(r,(list,Array)): return Array([round_arr(v) for v in r])
+  if isinstance(r,(dict,Series)): return Series({k:round_arr(v) for k,v in r.items()})
+  raise NotImplementedError(f"No rounding function for value {r} of type {type(r)}")
